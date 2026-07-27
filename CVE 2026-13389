@@ -1,0 +1,25 @@
+CVE-2026-13389 — WebToffee GDPR Cookie Consent Plugin Broken Access Control Vulnerability
+
+A broken access control vulnerability exists in the REST API endpoints of the WordPress plugin - GDPR Cookie Consent by WebToffee (version 3.5.2 and earlier).
+While the majority of the plugin's REST routes correctly enforce administrator permission checks, four specific endpoints under the /wp-json/wcc/v1/ namespace lack authorization entirely.
+Allowing unauthenticated attackers to execute sensitive administrative actions.
+
+Vendor: WebToffee
+Product: GDPR Cookie Consent Plugin for WordPress
+Vulnerable Version: v3.5.2 and earlier
+Affected Component: REST API Endpoints (/wp-json/wcc/v1/ namespace: /consent_logs/export, /consent_logs/delete, /policies/create, /license/deactivate)
+Impact: Unauthorized data exposure of GDPR audit logs, mass database record destruction (deletion of the entire consent log table), unauthorized draft post creation, and license handler manipulation
+Attack Vector: Remote, unauthenticated (no user interaction or privileges required)
+Fix: Update to version 3.5.3 or later.
+
+Vulnerable Endpoints:
+POST /wp-json/wcc/v1/consent_logs/export (Generates a public CSV dump of visitor consent records)
+POST /wp-json/wcc/v1/consent_logs/delete (Triggers a destructive database operation wiping the entire wcc_consent_logs table)
+POST /wp-json/wcc/v1/policies/create (Enables unauthorized draft post creation)
+POST /wp-json/wcc/v1/license/deactivate (Allows unauthenticated interaction with the license management handler)
+
+Plugin link:
+https://www.webtoffee.com/product/gdpr-cookie-consent/
+
+WPscan link:
+https://wpscan.com/vulnerability/a591c79d-5db7-4716-8b6c-004b1195edf7/
